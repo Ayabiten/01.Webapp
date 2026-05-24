@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualys API Portal - {% block title %}Dashboard{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Qualys Portal</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><a href="{% url 'tags:dashboard' %}"><i class="fas fa-tags"></i> Tags Manager</a></li>
+                    <li><a href="#"><i class="fas fa-desktop"></i> Assets</a></li>
+                    <li><a href="#"><i class="fas fa-bug"></i> Vulnerabilities</a></li>
+                    <li class="{% if request.resolver_match.url_name == 'settings' %}active{% endif %}"><a href="{% url 'tags:settings' %}"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search across Qualys...">
+                </div>
+                <div class="user-profile">
+                    <div class="status-indicator {% if api_connected %}online{% else %}offline{% endif %}"></div>
+                    <span>{{ user.username }}</span>
+                    <a href="{% url 'logout' %}" style="margin-left: 1rem; color: var(--accent); text-decoration: none; font-size: 0.8rem;" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

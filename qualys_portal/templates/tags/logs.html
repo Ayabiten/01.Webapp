@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}API Request Logs{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>API Request Logs</h1>
+    <p>Complete history of communication with Qualys APIs.</p>
+</div>
+
+<div class="data-card">
+    <table class="tags-table">
+        <thead>
+            <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td><span class="tag-pill" style="background: rgba(255,255,255,0.1);">{{ log.method }}</span></td>
+                <td><code style="color: var(--primary);">{{ log.endpoint }}</code></td>
+                <td>
+                    <span class="status-indicator {% if log.status_code < 300 %}online{% else %}offline{% endif %}" style="display: inline-block; margin-right: 5px;"></span>
+                    {{ log.status_code }}
+                </td>
+                <td style="color: var(--text-muted);">{{ log.timestamp|date:"Y-m-d H:i:s" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" style="text-align: center; padding: 2rem;">No logs recorded yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

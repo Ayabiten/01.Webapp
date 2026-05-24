@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}API Settings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Qualys API Credentials</h1>
+    <p>Manage your Qualys platform connection settings.</p>
+</div>
+
+<div class="data-card" style="max-width: 800px;">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="settings-grid">
+            <div class="form-group">
+                <label for="base_url">API Base URL</label>
+                <input type="url" name="base_url" id="base_url" required class="form-control" value="{{ settings.base_url|default:'https://qualysapi.qualys.com' }}">
+                <small style="color: var(--text-muted);">e.g., https://qualysapi.qg2.apps.qualys.com</small>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Qualys Username</label>
+                <input type="text" name="username" id="username" class="form-control" value="{{ settings.username|default:'' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Qualys Password</label>
+                <input type="password" name="password" id="password" class="form-control" value="{{ settings.password|default:'' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="api_key">Qualys API Key (Optional)</label>
+                <input type="text" name="api_key" id="api_key" class="form-control" value="{{ settings.api_key|default:'' }}">
+            </div>
+        </div>
+
+        <div class="form-actions" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--glass-border);">
+            <button type="submit" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;">Save Connection Settings</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .settings-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
+    .form-control {
+        width: 100%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        padding: 0.8rem;
+        color: var(--text);
+        outline: none;
+        box-sizing: border-box;
+    }
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+    .btn-primary:hover { background: #2980b9; }
+</style>
+{% endblock %}

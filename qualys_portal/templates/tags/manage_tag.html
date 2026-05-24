@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Tag{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ action }} Qualys Tag</h1>
+    <p>Define settings for your asset grouping.</p>
+</div>
+
+<div class="data-card" style="max-width: 600px;">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name">Tag Name</label>
+            <input type="text" name="name" id="name" required class="form-control" placeholder="e.g. Critical Assets">
+        </div>
+
+        {% if action == 'Create' %}
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea name="description" id="description" class="form-control" rows="3"></textarea>
+        </div>
+        {% endif %}
+
+        <div class="form-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn-primary" style="padding: 0.8rem 2rem;">Save Tag</button>
+            <a href="{% url 'tags:dashboard' %}" class="btn-secondary" style="padding: 0.8rem 2rem; text-decoration: none; border: 1px solid var(--glass-border); border-radius: 10px;">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); }
+    .form-control {
+        width: 100%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        padding: 0.8rem;
+        color: var(--text);
+        outline: none;
+    }
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
